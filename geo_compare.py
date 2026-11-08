@@ -23,6 +23,9 @@ LABELED_RE = re.compile(r"\b(lat(?:itude)?|long(?:itude)?|lon|lng)\b\s*[:=]?\s*(
 
 # unicode variants of degree/minute/second marks
 _SYMBOL_MAP = str.maketrans({
+    "\u00ba": "°",   # masculine ordinal indicator (º), common on Spanish keyboards
+    "\u02da": "°",   # ring above
+    "\u2070": "°",   # superscript zero
     "\u2032": "'",   # prime
     "\u2019": "'",   # right single quote
     "\u2018": "'",   # left single quote
