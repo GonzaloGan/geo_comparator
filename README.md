@@ -87,6 +87,7 @@ print(geodesic(p1, p2).kilometers)
 - Minutes and seconds must be in `[0, 60)`
 - A value may use a sign **or** a hemisphere letter, not both (`-40°N` is rejected as ambiguous)
 - Geohashes must be 4–12 base32 characters
+- Degree-sign look-alikes (`º`, `˚`, `⁰`) and curly/prime quotes are accepted in place of `°`, `'` and `"`
 
 ## Troubleshooting
 
