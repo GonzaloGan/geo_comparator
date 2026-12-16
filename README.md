@@ -28,6 +28,8 @@ Labels are order-independent (`Longitude: ..., Latitude: ...` works) and accept 
 - [geopy](https://pypi.org/project/geopy/)
 - [pygeohash](https://pypi.org/project/pygeohash/)
 
+Exact versions are pinned in `requirements.txt`.
+
 ## Installation
 
 ```powershell

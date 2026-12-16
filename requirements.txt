@@ -1,2 +1,2 @@
-geopy>=2.4
-pygeohash>=2.1
+geopy==2.5.0
+pygeohash==3.5.1
