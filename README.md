@@ -14,13 +14,13 @@ Command-line tool that computes the geodesic (WGS-84) distance between two geogr
 
 | Format | Example |
 | --- | --- |
-| Decimal degrees | `48.8566, 2.3522` or `40.7128 -74.0060` |
-| Labeled | `Latitude: 51.0407754, Longitude: -1.7588855` |
+| Decimal degrees | `48.8566, 2.3522`, `48.8566; 2.3522` or `40.7128 -74.0060` |
+| Labeled | `Latitude: 51.0407754, Longitude: -1.7588855` or `lat=51.04 lng=-1.75` |
 | DMS (degrees/minutes/seconds) | `40°26'46"N 79°58'56"W` |
 | Degrees decimal minutes | `40°26.767'N 79°58.933'W` |
 | Geohash | `u09tvw0f` |
 
-Labels are order-independent (`Longitude: ..., Latitude: ...` works) and accept `lat`, `latitude`, `lon`, `long`, `longitude`, `lng` with `:` or `=`.
+Labels are order-independent (`Longitude: ..., Latitude: ...` works) and accept `lat`, `latitude`, `lon`, `long`, `longitude`, `lng` followed by `:`, `=` or a space. Labeled values can be separated by a comma, a semicolon or just a space.
 
 ## Requirements
 
@@ -70,7 +70,9 @@ Distance:
 | Code | Meaning |
 | --- | --- |
 | 0 | Success |
-| 1 | Invalid or unparseable coordinate |
+| 1 | Invalid or unparseable coordinate, or no coordinate entered at a prompt |
+| 2 | Invalid command-line usage (e.g. more than two coordinates) |
+| 130 | Cancelled with Ctrl+C at a prompt |
 
 ## Using as a library
 
@@ -87,8 +89,10 @@ print(geodesic(p1, p2).kilometers)
 
 - Latitude must be within ±90°, longitude within ±180°
 - Minutes and seconds must be in `[0, 60)`
-- A value may use a sign **or** a hemisphere letter, not both (`-40°N` is rejected as ambiguous)
-- Geohashes must be 4–12 base32 characters
+- Only the last component may have decimals: `40°26.767'` is fine, `40.5°30'` is rejected
+- A value may use a sign **or** a hemisphere letter, not both (`-40°N` and `-0°7'39"W` are rejected as ambiguous)
+- Each axis may be labeled only once (`lat=1, lat=2, lon=3` is rejected)
+- Geohashes must be 4–12 base32 characters with at least one letter, so digit-only input such as `1234` is rejected
 - Degree-sign look-alikes (`º`, `˚`, `⁰`) and curly/prime quotes are accepted in place of `°`, `'` and `"`
 
 ## Troubleshooting
