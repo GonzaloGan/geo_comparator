@@ -1,2 +1,3 @@
-geopy>=2.4
-pygeohash>=2.1
+geopy==2.5.0
+pygeohash==3.5.1
+convertbng==2.0.0
